@@ -869,6 +869,94 @@ main[id] {
   background: var(--line);
 }
 
+/* ---------- morning photograph band ---------- */
+.moment {
+  position: relative;
+  margin: 0;
+  background: var(--paper-2);
+  border-top: 1px solid var(--line);
+}
+
+.moment__pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1.92fr) minmax(0, 1fr);
+  gap: 6px;
+}
+
+.moment__shot {
+  margin: 0;
+  overflow: hidden;
+  background: var(--paper-3);
+}
+
+.moment__shot img {
+  display: block;
+  width: 100%;
+  height: clamp(300px, 36vw, 486px);
+  object-fit: cover;
+  filter: saturate(0.94) contrast(1.01);
+  transition: transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.moment__shot--wide img {
+  object-position: 46% 62%;
+}
+
+.moment__shot--tall img {
+  object-position: 50% 46%;
+}
+
+.moment:hover .moment__shot img {
+  transform: scale(1.012);
+}
+
+.moment__cap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-block: clamp(16px, 2vw, 22px) clamp(20px, 2.6vw, 28px);
+}
+
+.moment__kicker,
+.moment__meta {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+  margin: 0;
+}
+
+.moment__line {
+  order: 3;
+  flex: 1 0 100%;
+  margin: 0;
+  font-family: var(--latin-serif);
+  font-style: italic;
+  font-size: clamp(26px, 3vw, 40px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+/* Korean edition: the serif italic is Latin-only, so it borrows Gowun Batang */
+html[lang="ko"] .moment__line {
+  font-family: var(--serif);
+  font-style: normal;
+  font-size: clamp(23px, 2.6vw, 34px);
+  line-height: 1.34;
+  letter-spacing: -0.035em;
+  word-break: keep-all;
+}
+
+html[lang="ko"] .sheet__line em {
+  font-family: var(--serif);
+  font-style: normal;
+  letter-spacing: -0.03em;
+}
+
 /* ---------- marquee ---------- */
 .marquee {
   overflow: hidden;
@@ -949,6 +1037,106 @@ main[id] {
   line-height: 1.8;
   color: #5c584f;
   letter-spacing: -0.008em;
+}
+
+/* ---------- the sheet (detail) ---------- */
+.sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  gap: clamp(24px, 4.2vw, 64px);
+  align-items: center;
+  margin-top: clamp(40px, 5vw, 64px);
+  padding-top: clamp(30px, 3.6vw, 44px);
+  border-top: 1px solid var(--line);
+}
+
+.sheet__fig {
+  margin: 0;
+  width: 100%;
+  max-width: 400px;
+  background: #fffefb;
+  padding: 9px 9px 0;
+  border: 1px solid rgba(24, 24, 27, 0.09);
+  box-shadow: 0 26px 50px -38px rgba(24, 24, 27, 0.55);
+  transform: rotate(-1.1deg);
+}
+
+.sheet__fig img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  height: auto;
+  object-fit: cover;
+  filter: saturate(0.95);
+}
+
+.sheet__fig figcaption {
+  padding: 10px 2px 11px;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.11em;
+  color: var(--muted-2);
+  text-transform: uppercase;
+}
+
+.sheet__line {
+  margin: 14px 0 16px;
+  font-size: clamp(23px, 2.3vw, 32px);
+  line-height: 1.22;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+}
+
+.sheet__line em {
+  font-family: var(--latin-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.012em;
+  font-size: 1.06em;
+}
+
+.sheet__body {
+  margin: 0;
+  max-width: 46ch;
+  font-size: 14px;
+  line-height: 1.85;
+  color: #504d47;
+}
+
+.sheet__spec {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  margin: 26px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.sheet__spec > div {
+  padding-right: clamp(16px, 2.2vw, 28px);
+  margin-right: clamp(16px, 2.2vw, 28px);
+  border-right: 1px solid var(--line);
+}
+
+.sheet__spec > div:last-child {
+  border-right: 0;
+  margin-right: 0;
+  padding-right: 0;
+}
+
+.sheet__spec dt {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+  margin-bottom: 4px;
+}
+
+.sheet__spec dd {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 600;
 }
 
 .how__note {
@@ -2414,6 +2602,33 @@ main[id] {
     margin-top: 16px;
   }
 
+  .moment__shot img {
+    height: clamp(230px, 30vw, 340px);
+  }
+
+  .moment__shot--tall {
+    display: none;
+  }
+
+  .moment__pair {
+    grid-template-columns: 1fr;
+  }
+
+  .sheet {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    margin-top: 36px;
+  }
+
+  .sheet__fig {
+    max-width: 320px;
+    transform: rotate(-0.9deg);
+  }
+
+  .sheet__line {
+    margin-top: 10px;
+  }
+
   .apply__stamp {
     margin-top: 26px;
   }
@@ -2474,6 +2689,62 @@ main[id] {
   .receipt {
     font-size: 11px;
     padding: 22px 18px 26px;
+  }
+
+  .moment__pair {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .moment__shot--tall {
+    display: block;
+  }
+
+  .moment__shot img {
+    height: 46vw;
+    min-height: 190px;
+  }
+
+  .moment__shot--wide img {
+    object-position: 52% 60%;
+  }
+
+  .moment__shot--tall img {
+    object-position: 50% 40%;
+    height: 64vw;
+  }
+
+  .moment__cap {
+    padding-block: 14px 18px;
+    gap: 6px 14px;
+  }
+
+  .moment__line {
+    font-size: 24px;
+    order: 2;
+    flex: 1 0 100%;
+  }
+
+  .moment__meta {
+    order: 3;
+    font-size: 8.5px;
+  }
+
+  .sheet__spec {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    row-gap: 0;
+  }
+
+  .sheet__spec > div {
+    padding-right: 10px;
+    margin-right: 10px;
+  }
+
+  .sheet__spec dd {
+    font-size: 11.5px;
+    line-height: 1.4;
   }
 
   .dotart {
