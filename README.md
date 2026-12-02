@@ -12,8 +12,13 @@ index.html            English landing page
 styles.css            design system: paper / thermal / editorial
 app.js                nav, reveal, form validation, modal, storage, Google Form post
 fonts/                Wanted Sans (variable, at root), Gowun Batang + Nanum Gothic Coding
+assets/images/        editorial stills used on the page (webp, 3 widths each)
 instagram/01-cover.png  social / og:image card
 ```
+
+The three photographs in `assets/images/` are generated editorial stills, not photos of an actual
+FAXLETTER print. The page captions them as "Sample still life · 80mm thermal paper", and the printed
+type inside them is deliberately soft and unreadable.
 
 ## What is real and what is a pre-launch test
 
